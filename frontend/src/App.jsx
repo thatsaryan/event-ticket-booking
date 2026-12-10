@@ -14,46 +14,53 @@ function AppRoutes() {
   const defaultRoute = isAdmin ? '/admin' : '/events';
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div
+      className={`min-h-screen bg-slate-50 text-slate-900 ${
+        isAuthenticated ? 'lg:flex' : ''
+      }`}
+    >
       <Navbar />
-      <div key={location.pathname} className="animate-page-enter">
+      <div
+        key={location.pathname}
+        className={`animate-page-enter ${isAuthenticated ? 'flex-1 min-w-0' : ''}`}
+      >
         <Routes location={location}>
-        <Route
-          path="/login"
-          element={isAuthenticated ? <Navigate to={defaultRoute} replace /> : <LoginPage />}
-        />
-        <Route
-          path="/register"
-          element={isAuthenticated ? <Navigate to={defaultRoute} replace /> : <RegisterPage />}
-        />
-        <Route
-          path="/events"
-          element={
-            <ProtectedRoute>
-              <EventsPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/bookings"
-          element={
-            <ProtectedRoute>
-              <MyBookingsPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/admin"
-          element={
-            <ProtectedRoute requireAdmin>
-              <AdminDashboardPage />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="*"
-          element={<Navigate to={isAuthenticated ? defaultRoute : '/login'} replace />}
-        />
+          <Route
+            path="/login"
+            element={isAuthenticated ? <Navigate to={defaultRoute} replace /> : <LoginPage />}
+          />
+          <Route
+            path="/register"
+            element={isAuthenticated ? <Navigate to={defaultRoute} replace /> : <RegisterPage />}
+          />
+          <Route
+            path="/events"
+            element={
+              <ProtectedRoute>
+                <EventsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/bookings"
+            element={
+              <ProtectedRoute>
+                <MyBookingsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute requireAdmin>
+                <AdminDashboardPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="*"
+            element={<Navigate to={isAuthenticated ? defaultRoute : '/login'} replace />}
+          />
         </Routes>
       </div>
     </div>

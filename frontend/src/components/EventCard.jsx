@@ -14,16 +14,17 @@ export function EventCard({ event, onBook, index = 0 }) {
   return (
     <article
       style={{ animationDelay: `${Math.min(index * 60, 360)}ms` }}
-      className="animate-card-enter group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs transition-all duration-250 ease-out hover:-translate-y-1.5 hover:border-slate-400/80 hover:shadow-[0_18px_36px_-12px_rgba(15,23,42,0.14)]"
+      className="animate-card-enter group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-all duration-250 ease-out hover:-translate-y-1.5 hover:border-slate-400/80 hover:shadow-[0_18px_36px_-12px_rgba(15,23,42,0.14)]"
     >
-      <div>
+      {/* Top Ticket Body */}
+      <div className="p-5 sm:p-6">
         <div className="mb-4 flex items-center justify-between gap-2">
           <span
             className={`rounded-full border px-3 py-1 text-xs font-semibold tracking-wide ${badgeClass}`}
           >
             {event.category}
           </span>
-          <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs font-medium text-slate-600">
+          <span className="rounded-md bg-slate-100 px-2.5 py-0.5 font-mono text-xs font-medium text-slate-600">
             {event.eventCode}
           </span>
         </div>
@@ -74,20 +75,12 @@ export function EventCard({ event, onBook, index = 0 }) {
             <span className="font-semibold text-slate-700">{formatDateTime(event.dateTime)}</span>
           </p>
         </div>
-      </div>
 
-      <div className="mt-6 border-t border-slate-100 pt-4">
-        <div className="mb-3 flex items-end justify-between">
-          <div>
-            <span className="block text-xs font-medium text-slate-500">Ticket Price</span>
-            <span className="text-xl font-extrabold tracking-tight text-slate-950">
-              {formatCurrency(event.ticketPrice)}
-            </span>
-          </div>
-          <div className="text-right">
-            <span className="block text-xs font-medium text-slate-500">Availability</span>
+        <div className="mt-5">
+          <div className="mb-1.5 flex items-center justify-between text-xs">
+            <span className="font-medium text-slate-500">Availability</span>
             <span
-              className={`inline-flex items-center gap-1.5 text-sm font-semibold ${
+              className={`inline-flex items-center gap-1.5 font-semibold ${
                 isSoldOut ? 'text-rose-600' : 'text-emerald-700'
               }`}
             >
@@ -97,22 +90,46 @@ export function EventCard({ event, onBook, index = 0 }) {
               {isSoldOut ? 'Sold Out' : `${event.availableSeats} / ${event.totalSeats} seats`}
             </span>
           </div>
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+            <div
+              className={`h-full rounded-full transition-all duration-500 ease-out ${
+                isSoldOut ? 'bg-rose-500' : 'bg-slate-900'
+              }`}
+              style={{ width: `${seatRatio}%` }}
+            />
+          </div>
         </div>
+      </div>
 
-        <div className="mb-5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
-          <div
-            className={`h-full rounded-full transition-all duration-500 ease-out ${
-              isSoldOut ? 'bg-rose-500' : 'bg-slate-900'
-            }`}
-            style={{ width: `${seatRatio}%` }}
-          />
+      {/* Perforated Ticket Divider with Side Notches */}
+      <div className="relative flex items-center">
+        <span
+          className="absolute -left-2.5 h-5 w-5 rounded-full border border-slate-200/90 bg-slate-50"
+          aria-hidden="true"
+        />
+        <div className="w-full border-t border-dashed border-slate-200 mx-3" />
+        <span
+          className="absolute -right-2.5 h-5 w-5 rounded-full border border-slate-200/90 bg-slate-50"
+          aria-hidden="true"
+        />
+      </div>
+
+      {/* Bottom Ticket Stub */}
+      <div className="flex items-center justify-between gap-4 bg-slate-50/70 px-5 py-4 sm:px-6">
+        <div>
+          <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            Ticket Price
+          </span>
+          <span className="text-xl font-extrabold tracking-tight text-slate-950">
+            {formatCurrency(event.ticketPrice)}
+          </span>
         </div>
 
         <button
           type="button"
           disabled={isDisabled}
           onClick={() => onBook(event)}
-          className="btn-shine w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white shadow-xs transition-all duration-150 hover:bg-slate-800 hover:shadow-md active:scale-[0.97] disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 disabled:shadow-none"
+          className="btn-shine rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-all duration-150 hover:bg-slate-800 hover:shadow-md active:scale-[0.97] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none"
         >
           {hasStarted ? 'Event Started' : isSoldOut ? 'Sold Out' : 'Book Tickets'}
         </button>

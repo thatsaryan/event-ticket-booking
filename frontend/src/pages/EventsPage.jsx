@@ -70,102 +70,53 @@ export function EventsPage() {
   };
 
   return (
-    <div>
-      {/* Editorial Hero Welcome Section */}
-      <section className="border-b border-slate-200/80 bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-slate-700">
+    <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 space-y-8">
+      {/* Compact Welcome Banner */}
+      <section className="rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-xs">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-slate-700">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
               Live Seat Availability
             </span>
-
-            <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-4xl lg:text-5xl leading-[1.15]">
-              Welcome to EventPulse.
-              <span className="block text-slate-500 font-bold mt-1">
-                Book your tickets in seconds.
-              </span>
+            <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-4xl leading-tight">
+              Welcome to EventPulse — Book your tickets.
             </h1>
-
-            <p className="mt-3 max-w-2xl text-base text-slate-600 leading-relaxed">
-              {user?.name ? `Hi ${user.name}, explore ` : 'Explore '}
-              curated concerts, tech conferences, live sports, and theatre performances. Filter by
-              venue, date, or budget and lock in your seats with instant confirmation.
+            <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+              {user?.name ? `Hi ${user.name}, discover ` : 'Discover '}
+              concerts, conferences, sports, and theatre with instant seat confirmation.
             </p>
-
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={scrollToDiscover}
-                className="btn-shine inline-flex items-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-xs transition-all duration-150 hover:bg-slate-800 hover:shadow-md active:scale-[0.97]"
-              >
-                Browse Events
-                <svg
-                  className="h-4 w-4"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                  aria-hidden="true"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
-                </svg>
-              </button>
-
-              <Link
-                to="/bookings"
-                className="inline-flex items-center rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition-all duration-150 hover:bg-slate-50 hover:border-slate-300 active:scale-[0.97]"
-              >
-                View My Bookings
-              </Link>
-            </div>
           </div>
 
-          <div className="mt-7 grid grid-cols-1 gap-4 border-t border-slate-100 pt-5 sm:grid-cols-3">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Real-Time Inventory
-              </p>
-              <p className="mt-1 text-sm font-medium text-slate-700">
-                Atomic seat locking prevents double-booking.
-              </p>
-            </div>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Transparent Pricing
-              </p>
-              <p className="mt-1 text-sm font-medium text-slate-700">
-                No hidden fees—locked at booking time.
-              </p>
-            </div>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Flexible Cancellation
-              </p>
-              <p className="mt-1 text-sm font-medium text-slate-700">
-                Cancel eligible bookings anytime before start.
-              </p>
-            </div>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={scrollToDiscover}
+              className="btn-shine inline-flex justify-center items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-all duration-150 hover:bg-slate-800 active:scale-[0.97]"
+            >
+              Browse Events ↓
+            </button>
+            <Link
+              to="/bookings"
+              className="inline-flex justify-center items-center rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 active:scale-[0.97]"
+            >
+              View My Bookings
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Search Form & Events Grid Below */}
-      <main
-        ref={discoverRef}
-        className="mx-auto max-w-7xl px-4 py-12 sm:px-6 space-y-8 scroll-mt-16"
-      >
+      {/* Search & Ticket-Stub Events Grid */}
+      <section ref={discoverRef} className="space-y-6 scroll-mt-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">
-              Upcoming Events
-            </h2>
+            <h2 className="text-2xl font-bold tracking-tight text-slate-950">Upcoming Events</h2>
             <p className="mt-1 text-sm text-slate-500">
-              Search and filter by name, venue, category, date range, or price.
+              Filter by name, venue, category, date range, or price.
             </p>
           </div>
           {!loading && (
-            <span className="inline-flex items-center rounded-full border border-slate-200 bg-white px-3.5 py-1 text-xs font-semibold text-slate-700">
+            <span className="inline-flex w-fit items-center rounded-full border border-slate-200 bg-white px-3.5 py-1 text-xs font-semibold text-slate-700">
               {events.length} {events.length === 1 ? 'event' : 'events'} available
             </span>
           )}
@@ -204,7 +155,7 @@ export function EventsPage() {
         )}
 
         {loading ? (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
@@ -220,20 +171,20 @@ export function EventsPage() {
             <p className="mt-1 text-sm text-slate-500">Try adjusting or clearing your filters.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
             {events.map((evt, idx) => (
               <EventCard key={evt.id} event={evt} index={idx} onBook={setSelectedEvent} />
             ))}
           </div>
         )}
+      </section>
 
-        <BookingModal
-          event={selectedEvent}
-          isOpen={Boolean(selectedEvent)}
-          onClose={() => setSelectedEvent(null)}
-          onBooked={handleBooked}
-        />
-      </main>
-    </div>
+      <BookingModal
+        event={selectedEvent}
+        isOpen={Boolean(selectedEvent)}
+        onClose={() => setSelectedEvent(null)}
+        onBooked={handleBooked}
+      />
+    </main>
   );
 }
