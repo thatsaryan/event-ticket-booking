@@ -1,6 +1,10 @@
-export function AuthBackdrop({ children }) {
+export function AuthBackdrop({ children, fullHeight = false }) {
   return (
-    <div className="relative min-h-[calc(100vh-3.75rem)] overflow-hidden bg-gradient-to-br from-slate-100 via-zinc-50 to-slate-200/80">
+    <div
+      className={`relative overflow-hidden bg-gradient-to-br from-slate-100 via-zinc-50 to-slate-200/80 ${
+        fullHeight ? 'min-h-screen' : 'min-h-[calc(100vh-3.75rem)]'
+      }`}
+    >
       {/* Monochrome Stage Light Beams (top-left) */}
       <div
         aria-hidden="true"

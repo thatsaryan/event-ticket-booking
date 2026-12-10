@@ -32,9 +32,11 @@ export function Navbar() {
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
           <Link to="/login" className="group flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-xs font-bold tracking-wider text-white transition-transform duration-200 group-hover:scale-105 group-hover:rotate-3">
-              EP
-            </span>
+            <img
+              src="/logo.jpg"
+              alt="EventPulse logo"
+              className="h-8 w-8 rounded-lg object-cover shadow-xs transition-transform duration-200 group-hover:scale-105 group-hover:rotate-3"
+            />
             <span className="text-base font-semibold tracking-tight text-slate-900">EventPulse</span>
           </Link>
           <div className="flex items-center gap-2">
@@ -70,9 +72,11 @@ export function Navbar() {
       <aside className="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:justify-between lg:border-r lg:border-slate-200/80 lg:bg-white lg:sticky lg:top-0 lg:h-screen lg:p-5">
         <div>
           <Link to="/events" className="group flex items-center gap-2.5 px-2 pb-6 border-b border-slate-100">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-xs font-bold tracking-wider text-white transition-transform duration-200 group-hover:scale-105 group-hover:rotate-3">
-              EP
-            </span>
+            <img
+              src="/logo.jpg"
+              alt="EventPulse logo"
+              className="h-9 w-9 rounded-xl object-cover shadow-xs transition-transform duration-200 group-hover:scale-105 group-hover:rotate-3"
+            />
             <div>
               <span className="block text-base font-bold tracking-tight text-slate-900">
                 EventPulse
@@ -118,9 +122,11 @@ export function Navbar() {
             onClick={() => setMenuOpen(false)}
             className="flex items-center gap-2.5"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-xs font-bold tracking-wider text-white">
-              EP
-            </span>
+            <img
+              src="/logo.jpg"
+              alt="EventPulse logo"
+              className="h-8 w-8 rounded-lg object-cover shadow-xs"
+            />
             <span className="text-base font-semibold tracking-tight text-slate-900">EventPulse</span>
           </Link>
 
