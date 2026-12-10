@@ -9,7 +9,8 @@ import { MyBookingsPage } from './pages/MyBookingsPage.jsx';
 import { AdminDashboardPage } from './pages/AdminDashboardPage.jsx';
 
 function AppRoutes() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, isAdmin } = useAuth();
+  const defaultRoute = isAdmin ? '/admin' : '/events';
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
@@ -17,11 +18,11 @@ function AppRoutes() {
       <Routes>
         <Route
           path="/login"
-          element={isAuthenticated ? <Navigate to="/events" replace /> : <LoginPage />}
+          element={isAuthenticated ? <Navigate to={defaultRoute} replace /> : <LoginPage />}
         />
         <Route
           path="/register"
-          element={isAuthenticated ? <Navigate to="/events" replace /> : <RegisterPage />}
+          element={isAuthenticated ? <Navigate to={defaultRoute} replace /> : <RegisterPage />}
         />
         <Route
           path="/events"
