@@ -9,6 +9,7 @@ import {
   addSeats,
   remove,
 } from '../controllers/eventController.js';
+import { book } from '../controllers/bookingController.js';
 
 const router = Router();
 
@@ -17,6 +18,8 @@ router.use(authenticate);
 router.get('/', listUpcoming);
 router.get('/search', search);
 router.get('/admin/all', requireRole('ADMIN'), listAdmin);
+
+router.post('/:id/book', book);
 
 router.post('/', requireRole('ADMIN'), create);
 router.put('/:id', requireRole('ADMIN'), update);
