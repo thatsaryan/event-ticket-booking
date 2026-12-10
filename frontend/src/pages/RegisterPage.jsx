@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
+import { AuthBackdrop } from '../components/AuthBackdrop.jsx';
 
 export function RegisterPage() {
   const { register } = useAuth();
@@ -28,7 +29,8 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="mx-auto grid min-h-[calc(100vh-3.75rem)] max-w-6xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2">
+    <AuthBackdrop>
+      <div className="mx-auto grid min-h-[calc(100vh-3.75rem)] max-w-6xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2">
         <div className="hidden lg:block space-y-6 pr-6">
           <span className="inline-flex rounded-full border border-slate-200/90 bg-white/85 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-slate-700 backdrop-blur-xs">
             Get Started
@@ -127,5 +129,6 @@ export function RegisterPage() {
           </p>
         </div>
       </div>
+    </AuthBackdrop>
   );
 }

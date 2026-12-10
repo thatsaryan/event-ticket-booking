@@ -1,7 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext.jsx';
 import { Navbar } from './components/Navbar.jsx';
-import { AuthBackdrop } from './components/AuthBackdrop.jsx';
 import { ProtectedRoute } from './components/ProtectedRoute.jsx';
 import { LoginPage } from './pages/LoginPage.jsx';
 import { RegisterPage } from './pages/RegisterPage.jsx';
@@ -15,18 +14,17 @@ function AppRoutes() {
   const defaultRoute = isAdmin ? '/admin' : '/events';
 
   return (
-    <AuthBackdrop fullHeight>
+    <div
+      className={`min-h-screen bg-slate-50 text-slate-900 ${
+        isAuthenticated ? 'lg:flex' : ''
+      }`}
+    >
+      <Navbar />
       <div
-        className={`min-h-screen text-slate-900 ${
-          isAuthenticated ? 'lg:flex' : ''
-        }`}
+        key={location.pathname}
+        className={`animate-page-enter ${isAuthenticated ? 'flex-1 min-w-0' : ''}`}
       >
-        <Navbar />
-        <div
-          key={location.pathname}
-          className={`animate-page-enter ${isAuthenticated ? 'flex-1 min-w-0' : ''}`}
-        >
-          <Routes location={location}>
+        <Routes location={location}>
           <Route
             path="/login"
             element={isAuthenticated ? <Navigate to={defaultRoute} replace /> : <LoginPage />}
@@ -63,10 +61,9 @@ function AppRoutes() {
             path="*"
             element={<Navigate to={isAuthenticated ? defaultRoute : '/login'} replace />}
           />
-          </Routes>
-        </div>
+        </Routes>
       </div>
-    </AuthBackdrop>
+    </div>
   );
 }
 
