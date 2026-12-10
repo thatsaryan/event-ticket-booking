@@ -1,7 +1,7 @@
 export function AuthBackdrop({ children, fullHeight = false }) {
   return (
     <div
-      className={`relative overflow-hidden bg-gradient-to-br from-slate-100 via-zinc-50 to-slate-200/80 ${
+      className={`relative overflow-x-clip bg-gradient-to-br from-slate-100 via-zinc-50 to-slate-200/80 ${
         fullHeight ? 'min-h-screen' : 'min-h-[calc(100vh-3.75rem)]'
       }`}
     >
