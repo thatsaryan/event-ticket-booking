@@ -100,7 +100,7 @@ export function RegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-50 transition"
+            className="w-full rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-600 active:scale-[0.98] disabled:opacity-50 transition-all duration-150"
           >
             {loading ? 'Creating account...' : 'Create Account'}
           </button>

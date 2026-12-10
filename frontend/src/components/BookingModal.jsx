@@ -91,14 +91,14 @@ export function BookingModal({ event, isOpen, onClose, onBooked }) {
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition"
+            className="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 active:scale-[0.97] transition-all duration-150"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={loading || !isValidQty}
-            className="flex-1 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-50 transition"
+            className="flex-1 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-600 active:scale-[0.97] disabled:opacity-50 transition-all duration-150"
           >
             {loading ? 'Booking...' : 'Confirm Booking'}
           </button>

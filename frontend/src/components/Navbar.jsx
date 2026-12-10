@@ -12,9 +12,9 @@ export function Navbar() {
   };
 
   const linkClass = (path) =>
-    `px-3 py-1.5 rounded-lg text-sm font-medium transition ${
+    `px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 active:scale-95 ${
       location.pathname === path
-        ? 'bg-slate-900 text-white'
+        ? 'bg-slate-900 text-white shadow-xs'
         : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
     }`;
 
@@ -52,7 +52,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={handleLogout}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition"
+              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:border-slate-300 active:scale-95 transition-all duration-150"
             >
               Logout
             </button>

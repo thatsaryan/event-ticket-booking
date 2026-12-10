@@ -270,7 +270,7 @@ export function AdminDashboardPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="flex-1 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-50 transition"
+              className="flex-1 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-600 active:scale-[0.97] disabled:opacity-50 transition-all duration-150"
             >
               {submitting ? 'Saving...' : editingId ? 'Update Event' : 'Create Event'}
             </button>

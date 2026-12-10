@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext.jsx';
 import { Navbar } from './components/Navbar.jsx';
 import { ProtectedRoute } from './components/ProtectedRoute.jsx';
@@ -10,12 +10,14 @@ import { AdminDashboardPage } from './pages/AdminDashboardPage.jsx';
 
 function AppRoutes() {
   const { isAuthenticated, isAdmin } = useAuth();
+  const location = useLocation();
   const defaultRoute = isAdmin ? '/admin' : '/events';
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <Navbar />
-      <Routes>
+      <div key={location.pathname} className="animate-page-enter">
+        <Routes location={location}>
         <Route
           path="/login"
           element={isAuthenticated ? <Navigate to={defaultRoute} replace /> : <LoginPage />}
@@ -52,7 +54,8 @@ function AppRoutes() {
           path="*"
           element={<Navigate to={isAuthenticated ? defaultRoute : '/login'} replace />}
         />
-      </Routes>
+        </Routes>
+      </div>
     </div>
   );
 }
