@@ -15,8 +15,8 @@ export function formatDateTime(isoString) {
 }
 
 export const CATEGORY_STYLES = {
-  CONCERT: 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/30',
-  CONFERENCE: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
-  SPORTS: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-  THEATRE: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+  CONCERT: 'bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200',
+  CONFERENCE: 'bg-sky-50 text-sky-700 border-sky-200',
+  SPORTS: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  THEATRE: 'bg-amber-50 text-amber-700 border-amber-200',
 };

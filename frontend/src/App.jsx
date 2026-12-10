@@ -13,7 +13,7 @@ function AppRoutes() {
   const defaultRoute = isAdmin ? '/admin' : '/events';
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
+    <div className="min-h-screen bg-slate-50 text-slate-900">
       <Navbar />
       <Routes>
         <Route
@@ -50,7 +50,7 @@ function AppRoutes() {
         />
         <Route
           path="*"
-          element={<Navigate to={isAuthenticated ? '/events' : '/login'} replace />}
+          element={<Navigate to={isAuthenticated ? defaultRoute : '/login'} replace />}
         />
       </Routes>
     </div>

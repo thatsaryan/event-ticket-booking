@@ -12,24 +12,24 @@ export function Navbar() {
   };
 
   const linkClass = (path) =>
-    `px-3 py-2 rounded-lg text-sm font-medium transition ${
+    `px-3 py-1.5 rounded-lg text-sm font-medium transition ${
       location.pathname === path
-        ? 'bg-indigo-600 text-white'
-        : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+        ? 'bg-slate-900 text-white'
+        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
     }`;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6">
         <Link to={isAuthenticated ? '/events' : '/login'} className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-sm font-bold text-white shadow-lg shadow-indigo-500/25">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-xs font-bold tracking-wider text-white">
             EP
           </span>
-          <span className="text-lg font-bold tracking-tight text-white">EventPulse</span>
+          <span className="text-base font-semibold tracking-tight text-slate-900">EventPulse</span>
         </Link>
 
         {isAuthenticated ? (
-          <nav className="flex items-center gap-2 sm:gap-3">
+          <nav className="flex items-center gap-1.5 sm:gap-2.5">
             <Link to="/events" className={linkClass('/events')}>
               Events
             </Link>
@@ -41,10 +41,10 @@ export function Navbar() {
                 Admin
               </Link>
             )}
-            <div className="hidden sm:flex items-center gap-2 border-l border-slate-800 pl-3 ml-1">
-              <span className="text-xs text-slate-400">
+            <div className="hidden sm:flex items-center gap-2 border-l border-slate-200 pl-3 ml-1">
+              <span className="text-xs font-medium text-slate-600">
                 {user?.name}{' '}
-                <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-300">
+                <span className="ml-1 rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-700">
                   {user?.role}
                 </span>
               </span>
@@ -52,7 +52,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={handleLogout}
-              className="rounded-lg border border-slate-700 px-3 py-1.5 text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition"
+              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition"
             >
               Logout
             </button>

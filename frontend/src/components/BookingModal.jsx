@@ -49,11 +49,11 @@ export function BookingModal({ event, isOpen, onClose, onBooked }) {
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Confirm Ticket Booking">
-      <div className="mb-4 rounded-xl border border-slate-800 bg-slate-950/60 p-4">
-        <p className="font-semibold text-white">{event.name}</p>
-        <p className="text-xs text-slate-400 mt-1">{event.venue}</p>
-        <p className="text-xs text-indigo-300 mt-1">{formatDateTime(event.dateTime)}</p>
-        <div className="mt-3 flex justify-between text-xs text-slate-300">
+      <div className="mb-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <p className="font-semibold text-slate-900">{event.name}</p>
+        <p className="text-xs text-slate-500 mt-1">{event.venue}</p>
+        <p className="text-xs font-medium text-indigo-600 mt-1">{formatDateTime(event.dateTime)}</p>
+        <div className="mt-3 flex justify-between border-t border-slate-200/80 pt-2.5 text-xs text-slate-600">
           <span>Unit Price: {formatCurrency(event.ticketPrice)}</span>
           <span>Available: {event.availableSeats} seats</span>
         </div>
@@ -61,7 +61,7 @@ export function BookingModal({ event, isOpen, onClose, onBooked }) {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label htmlFor="ticket-qty" className="block text-sm font-medium text-slate-300 mb-1.5">
+          <label htmlFor="ticket-qty" className="block text-sm font-medium text-slate-700 mb-1.5">
             Number of Tickets
           </label>
           <input
@@ -72,17 +72,17 @@ export function BookingModal({ event, isOpen, onClose, onBooked }) {
             step={1}
             value={tickets}
             onChange={(e) => setTickets(e.target.value)}
-            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-white focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-slate-900 focus:border-slate-900 focus:outline-none"
           />
         </div>
 
-        <div className="flex items-center justify-between rounded-xl bg-indigo-500/10 border border-indigo-500/20 px-4 py-3">
-          <span className="text-sm text-indigo-200">Total Price</span>
-          <span className="text-lg font-bold text-white">{formatCurrency(totalPrice)}</span>
+        <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+          <span className="text-sm font-medium text-slate-600">Total Price</span>
+          <span className="text-lg font-bold text-slate-900">{formatCurrency(totalPrice)}</span>
         </div>
 
         {error && (
-          <div role="alert" className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-sm text-rose-300">
+          <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700">
             {error}
           </div>
         )}
@@ -91,14 +91,14 @@ export function BookingModal({ event, isOpen, onClose, onBooked }) {
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 rounded-xl border border-slate-700 px-4 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-800 transition"
+            className="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={loading || !isValidQty}
-            className="flex-1 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-50 transition"
+            className="flex-1 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-50 transition"
           >
             {loading ? 'Booking...' : 'Confirm Booking'}
           </button>

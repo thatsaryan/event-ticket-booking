@@ -44,20 +44,20 @@ export function MyBookingsPage() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 space-y-6">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight text-white">My Bookings</h1>
-        <p className="mt-1 text-sm text-slate-400">
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900">My Bookings</h1>
+        <p className="mt-1 text-sm text-slate-500">
           Review your confirmed and cancelled ticket reservations.
         </p>
       </div>
 
       {banner && (
-        <div role="status" className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300">
+        <div role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
           {banner}
         </div>
       )}
 
       {error && (
-        <div role="alert" className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">
+        <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
           {error}
         </div>
       )}
@@ -65,12 +65,12 @@ export function MyBookingsPage() {
       {loading ? (
         <div className="space-y-3">
           {[1, 2].map((i) => (
-            <div key={i} className="h-28 animate-pulse rounded-2xl border border-slate-800 bg-slate-900/50" />
+            <div key={i} className="h-28 animate-pulse rounded-2xl border border-slate-200 bg-white" />
           ))}
         </div>
       ) : bookings.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 py-16 text-center">
-          <p className="text-base font-medium text-slate-300">You have no bookings yet.</p>
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-white py-16 text-center">
+          <p className="text-base font-medium text-slate-700">You have no bookings yet.</p>
           <p className="mt-1 text-sm text-slate-500">Browse upcoming events to reserve your seats.</p>
         </div>
       ) : (
@@ -84,43 +84,43 @@ export function MyBookingsPage() {
             return (
               <article
                 key={b.id}
-                className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-5 sm:flex-row sm:items-center"
+                className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:flex-row sm:items-center"
               >
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-lg font-semibold text-white">
+                    <h2 className="text-lg font-semibold text-slate-900">
                       {b.event?.name || 'Event'}
                     </h2>
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-wide border ${
                         b.status === 'CONFIRMED'
-                          ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-                          : 'bg-slate-700/50 text-slate-400 border border-slate-600/40'
+                          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                          : 'bg-slate-100 text-slate-600 border-slate-200'
                       }`}
                     >
                       {b.status}
                     </span>
                     {b.event?.isArchived && (
-                      <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-300">
+                      <span className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700">
                         Archived Event
                       </span>
                     )}
                   </div>
-                  <p className="text-sm text-slate-400">{b.event?.venue}</p>
-                  <p className="text-xs text-indigo-300">
+                  <p className="text-sm text-slate-500">{b.event?.venue}</p>
+                  <p className="text-xs font-medium text-indigo-600">
                     Event Date: {formatDateTime(b.event?.dateTime)}
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-400">
                     Booked On: {formatDateTime(b.bookingDate)}
                   </p>
                 </div>
 
                 <div className="flex flex-col items-start gap-3 sm:items-end">
                   <div className="text-left sm:text-right">
-                    <p className="text-sm text-slate-300">
-                      <span className="font-semibold text-white">{b.tickets}</span> ticket(s)
+                    <p className="text-sm text-slate-600">
+                      <span className="font-semibold text-slate-900">{b.tickets}</span> ticket(s)
                     </p>
-                    <p className="text-lg font-bold text-white">{formatCurrency(b.totalPrice)}</p>
+                    <p className="text-lg font-bold text-slate-900">{formatCurrency(b.totalPrice)}</p>
                   </div>
 
                   {canCancel && (
@@ -128,7 +128,7 @@ export function MyBookingsPage() {
                       type="button"
                       disabled={cancellingId === b.id}
                       onClick={() => handleCancel(b.id)}
-                      className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2 text-xs font-semibold text-rose-300 hover:bg-rose-500/20 disabled:opacity-50 transition"
+                      className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100 disabled:opacity-50 transition"
                     >
                       {cancellingId === b.id ? 'Cancelling...' : 'Cancel Booking'}
                     </button>

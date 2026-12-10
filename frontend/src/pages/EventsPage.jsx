@@ -64,8 +64,8 @@ export function EventsPage() {
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-white">Upcoming Events</h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900">Upcoming Events</h1>
+          <p className="mt-1 text-sm text-slate-500">
             Discover concerts, conferences, sports, and theatre near you.
           </p>
         </div>
@@ -81,13 +81,13 @@ export function EventsPage() {
       {banner && (
         <div
           role="status"
-          className="flex items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300"
+          className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
         >
           <span>{banner}</span>
           <button
             type="button"
             onClick={() => setBanner('')}
-            className="text-xs font-semibold hover:text-white"
+            className="text-xs font-semibold hover:text-emerald-950"
           >
             Dismiss
           </button>
@@ -95,7 +95,7 @@ export function EventsPage() {
       )}
 
       {error && (
-        <div role="alert" className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">
+        <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
           {error}
         </div>
       )}
@@ -105,13 +105,13 @@ export function EventsPage() {
           {[1, 2, 3].map((i) => (
             <div
               key={i}
-              className="h-64 animate-pulse rounded-2xl border border-slate-800 bg-slate-900/50"
+              className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-white"
             />
           ))}
         </div>
       ) : events.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-800 bg-slate-900/40 py-16 text-center">
-          <p className="text-base font-medium text-slate-300">No upcoming events match your criteria.</p>
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-white py-16 text-center">
+          <p className="text-base font-medium text-slate-700">No upcoming events match your criteria.</p>
           <p className="mt-1 text-sm text-slate-500">Try adjusting or clearing your filters.</p>
         </div>
       ) : (
