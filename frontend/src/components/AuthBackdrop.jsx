@@ -1,11 +1,12 @@
 export function AuthBackdrop({ children, fullHeight = false }) {
   return (
     <div
-      className={`relative overflow-x-clip bg-gradient-to-br from-slate-100 via-zinc-50 to-slate-200/80 ${
+      className={`relative bg-gradient-to-br from-slate-100 via-zinc-50 to-slate-200/80 ${
         fullHeight ? 'min-h-screen' : 'min-h-[calc(100vh-3.75rem)]'
       }`}
     >
-      {/* Monochrome Stage Light Beams (top-left) */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
+        {/* Monochrome Stage Light Beams (top-left) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 -left-24 h-[520px] w-[520px] rounded-full bg-gradient-to-br from-slate-300/45 via-slate-200/20 to-transparent blur-3xl"
@@ -51,6 +52,7 @@ export function AuthBackdrop({ children, fullHeight = false }) {
       >
         <path d="M0,180 L0,130 Q20,105 32,128 Q48,80 56,125 Q72,95 88,132 Q105,72 115,126 Q135,98 148,134 Q165,86 176,130 Q198,108 214,136 Q230,78 242,130 Q260,100 278,138 Q298,90 310,134 Q332,112 350,140 Q370,88 382,136 Q404,114 422,144 Q442,96 456,142 Q480,120 500,148 Q526,118 548,152 Q580,130 610,156 Q650,138 700,162 L800,168 L800,180 Z" />
       </svg>
+      </div>
 
       <div className="relative z-10">{children}</div>
     </div>
