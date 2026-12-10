@@ -73,27 +73,27 @@ export function EventsPage() {
     <div>
       {/* Editorial Hero Welcome Section */}
       <section className="border-b border-slate-200/80 bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-slate-700">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
               Live Seat Availability
             </span>
 
-            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl leading-[1.1]">
+            <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-5xl leading-[1.12]">
               Welcome to EventPulse.
               <span className="block text-slate-500 font-bold mt-1">
                 Book your tickets in seconds.
               </span>
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base sm:text-lg text-slate-600 leading-relaxed">
+            <p className="mt-3 max-w-2xl text-base text-slate-600 leading-relaxed">
               {user?.name ? `Hi ${user.name}, explore ` : 'Explore '}
               curated concerts, tech conferences, live sports, and theatre performances. Filter by
               venue, date, or budget and lock in your seats with instant confirmation.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-5 flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={scrollToDiscover}
@@ -121,7 +121,7 @@ export function EventsPage() {
             </div>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-4 border-t border-slate-100 pt-8 sm:grid-cols-3">
+          <div className="mt-7 grid grid-cols-1 gap-4 border-t border-slate-100 pt-5 sm:grid-cols-3">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                 Real-Time Inventory
