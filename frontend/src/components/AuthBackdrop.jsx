@@ -1,57 +1,90 @@
 export function AuthBackdrop({ children, fullHeight = false }) {
   return (
     <div
-      className={`relative bg-gradient-to-br from-slate-100 via-zinc-50 to-slate-200/80 ${
+      className={`relative bg-gradient-to-br from-white via-slate-50/50 to-sky-50/40 ${
         fullHeight ? 'min-h-screen' : 'min-h-[calc(100vh-3.75rem)]'
       }`}
     >
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
-        {/* Monochrome Stage Light Beams (top-left) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -left-24 h-[520px] w-[520px] rounded-full bg-gradient-to-br from-slate-300/45 via-slate-200/20 to-transparent blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 h-full w-full opacity-55"
-        style={{
-          backgroundImage:
-            'linear-gradient(125deg, rgba(148,163,184,0.22) 0%, rgba(241,245,249,0) 42%), linear-gradient(142deg, rgba(100,116,139,0.12) 0%, rgba(248,250,252,0) 52%)',
-        }}
-      />
+        {/* Top-Left Soft Blue Organic Wave & Delicate Arc */}
+        <svg
+          viewBox="0 0 600 420"
+          className="absolute -top-12 -left-16 h-[380px] w-[520px]"
+          fill="none"
+        >
+          <defs>
+            <linearGradient id="waveTopLeft" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#93C5FD" stopOpacity="0.45" />
+              <stop offset="65%" stopColor="#BFDBFE" stopOpacity="0.22" />
+              <stop offset="100%" stopColor="#EFF6FF" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0,0 L420,0 C360,120 260,210 120,250 C60,268 20,280 0,300 Z"
+            fill="url(#waveTopLeft)"
+          />
+          <path
+            d="M490,-10 C425,135 280,255 40,320"
+            stroke="#93C5FD"
+            strokeOpacity="0.45"
+            strokeWidth="1.5"
+          />
+        </svg>
 
-      {/* Subtle Monochrome Concentric Arcs & Ticket Watermark (right) */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 600 600"
-        className="pointer-events-none absolute -right-24 -top-16 h-[520px] w-[520px] text-slate-300/50"
-        fill="none"
-      >
-        <circle cx="420" cy="180" r="210" stroke="currentColor" strokeWidth="1.5" />
-        <circle cx="420" cy="180" r="150" stroke="currentColor" strokeWidth="1.5" strokeDasharray="6 6" />
-        <g transform="translate(360 115) rotate(-18)" stroke="currentColor" strokeWidth="2">
-          <rect x="0" y="0" width="96" height="52" rx="10" fill="rgba(255,255,255,0.35)" />
-          <line x1="28" y1="4" x2="28" y2="48" strokeDasharray="4 4" />
-          <path d="M58 17l3.5 7 7.5 1-5.5 5.3 1.3 7.7-6.8-3.6-6.8 3.6 1.3-7.7L47 25l7.5-1z" />
-        </g>
-      </svg>
+        {/* Bottom-Left Soft Blue Curve & Delicate Arc */}
+        <svg
+          viewBox="0 0 500 320"
+          className="absolute -bottom-10 -left-12 h-[280px] w-[440px]"
+          fill="none"
+        >
+          <defs>
+            <linearGradient id="waveBottomLeft" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stopColor="#60A5FA" stopOpacity="0.38" />
+              <stop offset="70%" stopColor="#BFDBFE" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="#EFF6FF" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0,320 L0,140 C120,145 220,210 295,320 Z"
+            fill="url(#waveBottomLeft)"
+          />
+          <path
+            d="M-10,120 C145,115 265,195 340,330"
+            stroke="#93C5FD"
+            strokeOpacity="0.45"
+            strokeWidth="1.5"
+          />
+        </svg>
 
-      {/* Subtle Monochrome Bottom-Right Ring */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 -right-24 h-80 w-80 rounded-full border-[28px] border-slate-300/35"
-      />
+        {/* Right Edge Soft Blue Flowing Shape & Delicate Arc */}
+        <svg
+          viewBox="0 0 460 620"
+          className="absolute top-12 -right-12 h-[560px] w-[420px]"
+          fill="none"
+        >
+          <defs>
+            <linearGradient id="waveRight" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#93C5FD" stopOpacity="0.32" />
+              <stop offset="65%" stopColor="#DBEAFE" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="#EFF6FF" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M460,40 C340,70 270,175 295,295 C320,415 410,480 460,520 Z"
+            fill="url(#waveRight)"
+          />
+          <path
+            d="M470,220 C345,255 245,355 215,520"
+            stroke="#93C5FD"
+            strokeOpacity="0.4"
+            strokeWidth="1.5"
+          />
+        </svg>
 
-      {/* Subtle Monochrome Crowd Silhouette (bottom-left) */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 800 180"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute bottom-0 left-0 h-36 w-full max-w-4xl text-slate-400/25"
-        fill="currentColor"
-      >
-        <path d="M0,180 L0,130 Q20,105 32,128 Q48,80 56,125 Q72,95 88,132 Q105,72 115,126 Q135,98 148,134 Q165,86 176,130 Q198,108 214,136 Q230,78 242,130 Q260,100 278,138 Q298,90 310,134 Q332,112 350,140 Q370,88 382,136 Q404,114 422,144 Q442,96 456,142 Q480,120 500,148 Q526,118 548,152 Q580,130 610,156 Q650,138 700,162 L800,168 L800,180 Z" />
-      </svg>
+        {/* Bottom-Right Soft Blue Accent Blob */}
+        <div
+          className="absolute -bottom-24 -right-16 h-72 w-72 rounded-full bg-gradient-to-tl from-blue-400/35 via-sky-200/20 to-transparent blur-xl"
+        />
       </div>
 
       <div className="relative z-10">{children}</div>
