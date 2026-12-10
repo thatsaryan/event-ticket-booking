@@ -11,16 +11,16 @@ export function SearchFilters({ filters, onChange, onSearch, onClear }) {
   };
 
   const inputClass =
-    'w-full rounded-xl border border-slate-200 bg-slate-50/60 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-slate-900 focus:bg-white focus:outline-none transition';
+    'w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-600 focus:bg-white focus:ring-2 focus:ring-indigo-500/15 focus:outline-none transition';
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5 shadow-xs"
+      className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-xs"
     >
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <label htmlFor="filter-name" className="block text-xs font-medium text-slate-600 mb-1">
+          <label htmlFor="filter-name" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
             Event Name
           </label>
           <input
@@ -34,7 +34,7 @@ export function SearchFilters({ filters, onChange, onSearch, onClear }) {
         </div>
 
         <div>
-          <label htmlFor="filter-venue" className="block text-xs font-medium text-slate-600 mb-1">
+          <label htmlFor="filter-venue" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
             Venue
           </label>
           <input
@@ -48,7 +48,7 @@ export function SearchFilters({ filters, onChange, onSearch, onClear }) {
         </div>
 
         <div>
-          <label htmlFor="filter-category" className="block text-xs font-medium text-slate-600 mb-1">
+          <label htmlFor="filter-category" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
             Category
           </label>
           <select
@@ -66,9 +66,9 @@ export function SearchFilters({ filters, onChange, onSearch, onClear }) {
           </select>
         </div>
 
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-2.5">
           <div>
-            <label htmlFor="filter-min-price" className="block text-xs font-medium text-slate-600 mb-1">
+            <label htmlFor="filter-min-price" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
               Min ₹
             </label>
             <input
@@ -82,7 +82,7 @@ export function SearchFilters({ filters, onChange, onSearch, onClear }) {
             />
           </div>
           <div>
-            <label htmlFor="filter-max-price" className="block text-xs font-medium text-slate-600 mb-1">
+            <label htmlFor="filter-max-price" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
               Max ₹
             </label>
             <input
@@ -98,7 +98,7 @@ export function SearchFilters({ filters, onChange, onSearch, onClear }) {
         </div>
 
         <div>
-          <label htmlFor="filter-start-date" className="block text-xs font-medium text-slate-600 mb-1">
+          <label htmlFor="filter-start-date" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
             Start Date
           </label>
           <input
@@ -111,7 +111,7 @@ export function SearchFilters({ filters, onChange, onSearch, onClear }) {
         </div>
 
         <div>
-          <label htmlFor="filter-end-date" className="block text-xs font-medium text-slate-600 mb-1">
+          <label htmlFor="filter-end-date" className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
             End Date
           </label>
           <input
@@ -123,17 +123,17 @@ export function SearchFilters({ filters, onChange, onSearch, onClear }) {
           />
         </div>
 
-        <div className="sm:col-span-2 flex items-end gap-2">
+        <div className="sm:col-span-2 flex items-end gap-2.5">
           <button
             type="submit"
-            className="flex-1 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 transition"
+            className="flex-1 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-600 hover:shadow-sm active:scale-[0.99]"
           >
             Apply Filters
           </button>
           <button
             type="button"
             onClick={onClear}
-            className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition"
+            className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 hover:border-slate-300"
           >
             Clear
           </button>

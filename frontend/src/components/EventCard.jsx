@@ -12,33 +12,80 @@ export function EventCard({ event, onBook }) {
     event.totalSeats > 0 ? Math.round((event.availableSeats / event.totalSeats) * 100) : 0;
 
   return (
-    <article className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition hover:border-slate-300 hover:shadow-md">
+    <article className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs transition-all duration-200 ease-out hover:-translate-y-1 hover:border-indigo-300/80 hover:shadow-[0_14px_30px_-10px_rgba(15,23,42,0.10)]">
       <div>
-        <div className="mb-3 flex items-center justify-between gap-2">
-          <span className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tracking-wide ${badgeClass}`}>
+        <div className="mb-4 flex items-center justify-between gap-2">
+          <span
+            className={`rounded-full border px-3 py-1 text-xs font-semibold tracking-wide ${badgeClass}`}
+          >
             {event.category}
           </span>
-          <span className="font-mono text-xs text-slate-400">{event.eventCode}</span>
+          <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs font-medium text-slate-600">
+            {event.eventCode}
+          </span>
         </div>
 
-        <h3 className="text-lg font-semibold tracking-tight text-slate-900 leading-snug">
+        <h3 className="text-xl font-bold tracking-tight text-slate-950 leading-snug transition-colors group-hover:text-indigo-700">
           {event.name}
         </h3>
-        <p className="mt-1 text-sm text-slate-500">{event.venue}</p>
-        <p className="mt-1.5 text-xs font-medium text-indigo-600">{formatDateTime(event.dateTime)}</p>
+
+        <div className="mt-3 space-y-1.5 text-sm text-slate-600">
+          <p className="flex items-center gap-2">
+            <svg
+              className="h-4 w-4 shrink-0 text-slate-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={1.8}
+              aria-hidden="true"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"
+              />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"
+              />
+            </svg>
+            <span className="font-medium text-slate-700">{event.venue}</span>
+          </p>
+
+          <p className="flex items-center gap-2">
+            <svg
+              className="h-4 w-4 shrink-0 text-indigo-500"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={1.8}
+              aria-hidden="true"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"
+              />
+            </svg>
+            <span className="font-semibold text-indigo-700">{formatDateTime(event.dateTime)}</span>
+          </p>
+        </div>
       </div>
 
-      <div className="mt-5 border-t border-slate-100 pt-4">
-        <div className="mb-3 flex items-baseline justify-between">
+      <div className="mt-6 border-t border-slate-100 pt-4">
+        <div className="mb-3 flex items-end justify-between">
           <div>
-            <span className="text-[11px] uppercase tracking-wider text-slate-400 block">Price</span>
-            <span className="text-lg font-bold text-slate-900">{formatCurrency(event.ticketPrice)}</span>
+            <span className="block text-xs font-medium text-slate-500">Ticket Price</span>
+            <span className="text-xl font-extrabold tracking-tight text-slate-950">
+              {formatCurrency(event.ticketPrice)}
+            </span>
           </div>
           <div className="text-right">
-            <span className="text-[11px] uppercase tracking-wider text-slate-400 block">Availability</span>
+            <span className="block text-xs font-medium text-slate-500">Availability</span>
             <span
               className={`text-sm font-semibold ${
-                isSoldOut ? 'text-rose-600' : 'text-emerald-600'
+                isSoldOut ? 'text-rose-600' : 'text-emerald-700'
               }`}
             >
               {isSoldOut ? 'Sold Out' : `${event.availableSeats} / ${event.totalSeats} seats`}
@@ -46,10 +93,10 @@ export function EventCard({ event, onBook }) {
           </div>
         </div>
 
-        <div className="mb-4 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+        <div className="mb-5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
           <div
-            className={`h-full rounded-full transition-all ${
-              isSoldOut ? 'bg-rose-500' : 'bg-slate-900'
+            className={`h-full rounded-full transition-all duration-300 ${
+              isSoldOut ? 'bg-rose-500' : 'bg-indigo-600'
             }`}
             style={{ width: `${seatRatio}%` }}
           />
@@ -59,7 +106,7 @@ export function EventCard({ event, onBook }) {
           type="button"
           disabled={isDisabled}
           onClick={() => onBook(event)}
-          className="w-full rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400"
+          className="w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white shadow-xs transition-all duration-150 hover:bg-indigo-600 hover:shadow-md active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 disabled:shadow-none"
         >
           {hasStarted ? 'Event Started' : isSoldOut ? 'Sold Out' : 'Book Tickets'}
         </button>
