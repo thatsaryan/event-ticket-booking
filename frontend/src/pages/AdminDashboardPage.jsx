@@ -306,14 +306,89 @@ export function AdminDashboardPage() {
         </form>
       </section>
 
-      <section className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs overflow-x-auto">
+      <section className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-xs">
         <h2 className="text-lg font-semibold text-slate-900 mb-4">Manage Events</h2>
         {loading ? (
           <p className="text-sm text-slate-500">Loading events...</p>
         ) : events.length === 0 ? (
           <p className="text-sm text-slate-500">No events created yet.</p>
         ) : (
-          <table className="w-full text-left text-sm">
+          <>
+            {/* Mobile & Tablet Card Layout */}
+            <div className="space-y-3 lg:hidden">
+              {events.map((evt) => (
+                <div
+                  key={evt.id}
+                  className="rounded-xl border border-slate-200 bg-slate-50/50 p-4 space-y-3"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <span className="font-mono text-xs text-slate-500">{evt.eventCode}</span>
+                      <h3 className="font-semibold text-slate-900">{evt.name}</h3>
+                      <p className="text-xs text-slate-500">{evt.venue}</p>
+                    </div>
+                    <span
+                      className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
+                        evt.isArchived
+                          ? 'border-amber-200 bg-amber-50 text-amber-700'
+                          : 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                      }`}
+                    >
+                      {evt.isArchived ? 'Archived' : 'Active'}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2 text-xs text-slate-600 border-t border-slate-200/70 pt-2.5">
+                    <div>
+                      <span className="block text-slate-400">Date</span>
+                      <span className="font-medium text-slate-800">{formatDateTime(evt.dateTime)}</span>
+                    </div>
+                    <div>
+                      <span className="block text-slate-400">Price</span>
+                      <span className="font-semibold text-slate-900">{formatCurrency(evt.ticketPrice)}</span>
+                    </div>
+                    <div className="col-span-2">
+                      <span className="text-slate-400">Seats: </span>
+                      <span className="font-semibold text-emerald-600">{evt.availableSeats}</span> / {evt.totalSeats}
+                    </div>
+                  </div>
+
+                  {!evt.isArchived && (
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => startEdit(evt)}
+                        className="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                      >
+                        Edit
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSeatModalEvent(evt);
+                          setSeatsToAdd(10);
+                          setSeatError('');
+                        }}
+                        className="flex-1 rounded-lg border border-slate-300 bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-200"
+                      >
+                        + Seats
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleArchive(evt.id)}
+                        className="flex-1 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-100"
+                      >
+                        Archive
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Table Layout */}
+            <div className="hidden lg:block overflow-x-auto">
+              <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 text-xs uppercase text-slate-500">
               <tr>
                 <th className="py-3 pr-4">Code</th>
@@ -389,6 +464,8 @@ export function AdminDashboardPage() {
               ))}
             </tbody>
           </table>
+            </div>
+          </>
         )}
       </section>
 

@@ -80,7 +80,7 @@ export function EventsPage() {
               Live Seat Availability
             </span>
 
-            <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-5xl leading-[1.12]">
+            <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-4xl lg:text-5xl leading-[1.15]">
               Welcome to EventPulse.
               <span className="block text-slate-500 font-bold mt-1">
                 Book your tickets in seconds.

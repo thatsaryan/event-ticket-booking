@@ -131,7 +131,7 @@ export function MyBookingsPage() {
                   </p>
                 </div>
 
-                <div className="flex flex-col items-start gap-3 sm:items-end">
+                <div className="flex flex-col items-stretch gap-3 sm:items-end">
                   <div className="text-left sm:text-right">
                     <p className="text-sm text-slate-600">
                       <span className="font-semibold text-slate-900">{b.tickets}</span> ticket(s)
@@ -144,7 +144,7 @@ export function MyBookingsPage() {
                       type="button"
                       disabled={cancellingId === b.id}
                       onClick={() => handleCancel(b.id)}
-                      className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100 active:scale-95 disabled:opacity-50 transition-all duration-150"
+                      className="w-full sm:w-auto rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100 active:scale-95 disabled:opacity-50 transition-all duration-150"
                     >
                       {cancellingId === b.id ? 'Cancelling...' : 'Cancel Booking'}
                     </button>

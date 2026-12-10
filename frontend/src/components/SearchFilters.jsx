@@ -123,7 +123,7 @@ export function SearchFilters({ filters, onChange, onSearch, onClear }) {
           />
         </div>
 
-        <div className="sm:col-span-2 flex items-end gap-2.5">
+        <div className="sm:col-span-2 flex flex-col sm:flex-row items-stretch sm:items-end gap-2.5">
           <button
             type="submit"
             className="btn-shine flex-1 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 hover:shadow-sm active:scale-[0.97]"
