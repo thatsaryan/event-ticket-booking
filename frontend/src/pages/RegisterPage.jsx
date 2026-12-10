@@ -28,9 +28,22 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-md items-center px-4 py-12">
-      <div className="w-full rounded-2xl border border-slate-200/90 bg-white p-8 shadow-sm">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Create your account</h1>
+    <div className="mx-auto grid min-h-[calc(100vh-4rem)] max-w-6xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2">
+      <div className="hidden lg:block space-y-6 pr-6">
+        <span className="inline-flex rounded-full border border-slate-200 bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-slate-600">
+          Get Started
+        </span>
+        <h2 className="text-4xl font-extrabold tracking-tight text-slate-950 leading-tight">
+          Your front-row pass to every upcoming event.
+        </h2>
+        <p className="text-base text-slate-600 leading-relaxed">
+          Create your free EventPulse account to search events, book tickets in real time, and
+          manage all your reservations in one place.
+        </p>
+      </div>
+
+      <div className="mx-auto w-full max-w-md rounded-2xl border border-slate-200/90 bg-white p-8 shadow-sm">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-950">Create your account</h1>
         <p className="mt-1 text-sm text-slate-500">Join EventPulse to book tickets in seconds.</p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -92,7 +105,7 @@ export function RegisterPage() {
           </div>
 
           {error && (
-            <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700">
+            <div role="alert" className="animate-banner-enter rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700">
               {error}
             </div>
           )}

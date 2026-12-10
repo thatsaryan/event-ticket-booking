@@ -41,13 +41,28 @@ export function MyBookingsPage() {
     }
   };
 
+  const confirmedCount = bookings.filter((b) => b.status === 'CONFIRMED').length;
+  const cancelledCount = bookings.filter((b) => b.status === 'CANCELLED').length;
+
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">My Bookings</h1>
-        <p className="mt-1 text-sm text-slate-500">
-          Review your confirmed and cancelled ticket reservations.
-        </p>
+    <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 space-y-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between border-b border-slate-200/80 pb-6">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight text-slate-950">My Bookings</h1>
+          <p className="mt-1 text-sm text-slate-500">
+            Review your confirmed and cancelled ticket reservations.
+          </p>
+        </div>
+        {!loading && bookings.length > 0 && (
+          <div className="flex items-center gap-2 text-xs font-semibold">
+            <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-emerald-700">
+              {confirmedCount} Confirmed
+            </span>
+            <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-slate-600">
+              {cancelledCount} Cancelled
+            </span>
+          </div>
+        )}
       </div>
 
       {banner && (

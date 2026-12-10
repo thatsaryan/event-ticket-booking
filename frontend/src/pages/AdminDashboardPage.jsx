@@ -138,13 +138,26 @@ export function AdminDashboardPage() {
   const inputClass =
     'w-full rounded-xl border border-slate-200 bg-slate-50/60 px-3 py-2 text-sm text-slate-900 focus:border-slate-900 focus:bg-white focus:outline-none transition';
 
+  const activeEvents = events.filter((e) => !e.isArchived);
+  const totalAvailableSeats = activeEvents.reduce((sum, e) => sum + e.availableSeats, 0);
+
   return (
-    <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">Administrator Dashboard</h1>
-        <p className="mt-1 text-sm text-slate-500">
-          Create, update, archive events, and manage seat capacities.
-        </p>
+    <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 space-y-8">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between border-b border-slate-200/80 pb-6">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight text-slate-950">Administrator Dashboard</h1>
+          <p className="mt-1 text-sm text-slate-500">
+            Create, update, archive events, and manage seat capacities.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+          <span className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-slate-700">
+            {activeEvents.length} Active Events
+          </span>
+          <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-emerald-700">
+            {totalAvailableSeats} Available Seats
+          </span>
+        </div>
       </div>
 
       {banner && (
