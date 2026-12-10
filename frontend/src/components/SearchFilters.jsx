@@ -11,7 +11,7 @@ export function SearchFilters({ filters, onChange, onSearch, onClear }) {
   };
 
   const inputClass =
-    'w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-600 focus:bg-white focus:ring-2 focus:ring-indigo-500/15 focus:outline-none transition';
+    'w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-slate-900 focus:bg-white focus:ring-2 focus:ring-slate-900/10 focus:outline-none transition';
 
   return (
     <form
@@ -126,7 +126,7 @@ export function SearchFilters({ filters, onChange, onSearch, onClear }) {
         <div className="sm:col-span-2 flex items-end gap-2.5">
           <button
             type="submit"
-            className="flex-1 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-600 hover:shadow-sm active:scale-[0.99]"
+            className="btn-shine flex-1 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 hover:shadow-sm active:scale-[0.97]"
           >
             Apply Filters
           </button>

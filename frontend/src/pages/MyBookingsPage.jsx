@@ -85,7 +85,7 @@ export function MyBookingsPage() {
               <article
                 key={b.id}
                 style={{ animationDelay: `${Math.min(idx * 60, 360)}ms` }}
-                className="animate-card-enter flex flex-col justify-between gap-4 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md sm:flex-row sm:items-center"
+                className="animate-card-enter flex flex-col justify-between gap-4 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-400/80 hover:shadow-md sm:flex-row sm:items-center"
               >
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
@@ -108,7 +108,7 @@ export function MyBookingsPage() {
                     )}
                   </div>
                   <p className="text-sm text-slate-500">{b.event?.venue}</p>
-                  <p className="text-xs font-medium text-indigo-600">
+                  <p className="text-xs font-medium text-slate-700">
                     Event Date: {formatDateTime(b.event?.dateTime)}
                   </p>
                   <p className="text-xs text-slate-400">

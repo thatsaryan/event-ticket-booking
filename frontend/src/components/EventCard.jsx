@@ -14,7 +14,7 @@ export function EventCard({ event, onBook, index = 0 }) {
   return (
     <article
       style={{ animationDelay: `${Math.min(index * 60, 360)}ms` }}
-      className="animate-card-enter group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs transition-all duration-250 ease-out hover:-translate-y-1.5 hover:border-indigo-300/80 hover:shadow-[0_18px_36px_-12px_rgba(79,70,229,0.16)]"
+      className="animate-card-enter group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs transition-all duration-250 ease-out hover:-translate-y-1.5 hover:border-slate-400/80 hover:shadow-[0_18px_36px_-12px_rgba(15,23,42,0.14)]"
     >
       <div>
         <div className="mb-4 flex items-center justify-between gap-2">
@@ -28,7 +28,7 @@ export function EventCard({ event, onBook, index = 0 }) {
           </span>
         </div>
 
-        <h3 className="text-xl font-bold tracking-tight text-slate-950 leading-snug transition-colors group-hover:text-indigo-700">
+        <h3 className="text-xl font-bold tracking-tight text-slate-950 leading-snug transition-colors group-hover:text-slate-700">
           {event.name}
         </h3>
 
@@ -58,7 +58,7 @@ export function EventCard({ event, onBook, index = 0 }) {
 
           <p className="flex items-center gap-2">
             <svg
-              className="h-4 w-4 shrink-0 text-indigo-500"
+              className="h-4 w-4 shrink-0 text-slate-500"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -71,7 +71,7 @@ export function EventCard({ event, onBook, index = 0 }) {
                 d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"
               />
             </svg>
-            <span className="font-semibold text-indigo-700">{formatDateTime(event.dateTime)}</span>
+            <span className="font-semibold text-slate-700">{formatDateTime(event.dateTime)}</span>
           </p>
         </div>
       </div>
@@ -102,7 +102,7 @@ export function EventCard({ event, onBook, index = 0 }) {
         <div className="mb-5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
           <div
             className={`h-full rounded-full transition-all duration-500 ease-out ${
-              isSoldOut ? 'bg-rose-500' : 'bg-indigo-600'
+              isSoldOut ? 'bg-rose-500' : 'bg-slate-900'
             }`}
             style={{ width: `${seatRatio}%` }}
           />
@@ -112,7 +112,7 @@ export function EventCard({ event, onBook, index = 0 }) {
           type="button"
           disabled={isDisabled}
           onClick={() => onBook(event)}
-          className="btn-shine w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white shadow-xs transition-all duration-150 hover:bg-indigo-600 hover:shadow-md active:scale-[0.97] disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 disabled:shadow-none"
+          className="btn-shine w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white shadow-xs transition-all duration-150 hover:bg-slate-800 hover:shadow-md active:scale-[0.97] disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 disabled:shadow-none"
         >
           {hasStarted ? 'Event Started' : isSoldOut ? 'Sold Out' : 'Book Tickets'}
         </button>

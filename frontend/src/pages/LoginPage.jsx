@@ -81,7 +81,7 @@ export function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-600 active:scale-[0.98] disabled:opacity-50 transition-all duration-150"
+            className="btn-shine w-full rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 active:scale-[0.98] disabled:opacity-50 transition-all duration-150"
           >
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
@@ -89,7 +89,7 @@ export function LoginPage() {
 
         <p className="mt-6 text-center text-sm text-slate-500">
           Don&apos;t have an account?{' '}
-          <Link to="/register" className="font-semibold text-slate-900 underline underline-offset-4 hover:text-indigo-600">
+          <Link to="/register" className="font-semibold text-slate-900 underline underline-offset-4 hover:text-slate-700">
             Create one
           </Link>
         </p>

@@ -28,6 +28,7 @@ export function AdminDashboardPage() {
   const [editingId, setEditingId] = useState(null);
   const [seatModalEvent, setSeatModalEvent] = useState(null);
   const [seatsToAdd, setSeatsToAdd] = useState(10);
+  const [seatError, setSeatError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [banner, setBanner] = useState('');
@@ -115,17 +116,22 @@ export function AdminDashboardPage() {
   const handleAddSeats = async (e) => {
     e.preventDefault();
     if (!seatModalEvent) return;
-    setError('');
+    setSeatError('');
+    const num = Number(seatsToAdd);
+    if (!Number.isInteger(num) || num <= 0) {
+      setSeatError('Seats to add must be a positive whole number.');
+      return;
+    }
     try {
       await apiRequest(`/events/${seatModalEvent.id}/add-seats`, {
         method: 'POST',
-        body: { seats: Number(seatsToAdd) },
+        body: { seats: num },
       });
-      setBanner(`Added ${seatsToAdd} seats to ${seatModalEvent.name}.`);
+      setBanner(`Added ${num} seats to ${seatModalEvent.name}.`);
       setSeatModalEvent(null);
       await fetchAdminEvents();
     } catch (err) {
-      setError(err.message || 'Failed to add seats');
+      setSeatError(err.message || 'Failed to add seats');
     }
   };
 
@@ -270,7 +276,7 @@ export function AdminDashboardPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="flex-1 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-600 active:scale-[0.97] disabled:opacity-50 transition-all duration-150"
+              className="btn-shine flex-1 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 active:scale-[0.97] disabled:opacity-50 transition-all duration-150"
             >
               {submitting ? 'Saving...' : editingId ? 'Update Event' : 'Create Event'}
             </button>
@@ -350,8 +356,9 @@ export function AdminDashboardPage() {
                           onClick={() => {
                             setSeatModalEvent(evt);
                             setSeatsToAdd(10);
+                            setSeatError('');
                           }}
-                          className="rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700 hover:bg-indigo-100"
+                          className="rounded-lg border border-slate-300 bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-800 hover:bg-slate-200 active:scale-95 transition"
                         >
                           + Seats
                         </button>
@@ -377,7 +384,7 @@ export function AdminDashboardPage() {
         onClose={() => setSeatModalEvent(null)}
         title={`Add Seats — ${seatModalEvent?.name || ''}`}
       >
-        <form onSubmit={handleAddSeats} className="space-y-4">
+        <form onSubmit={handleAddSeats} noValidate className="space-y-4">
           <div>
             <label htmlFor="add-seats-input" className="block text-sm font-medium text-slate-700 mb-1.5">
               Seats to Add
@@ -387,12 +394,19 @@ export function AdminDashboardPage() {
               type="number"
               min={1}
               step={1}
-              required
               value={seatsToAdd}
-              onChange={(e) => setSeatsToAdd(e.target.value)}
+              onChange={(e) => {
+                setSeatsToAdd(e.target.value);
+                if (seatError) setSeatError('');
+              }}
               className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-slate-900 focus:border-slate-900 focus:outline-none"
             />
           </div>
+          {seatError && (
+            <div role="alert" className="animate-banner-enter rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm font-medium text-rose-700">
+              {seatError}
+            </div>
+          )}
           <div className="flex gap-3">
             <button
               type="button"

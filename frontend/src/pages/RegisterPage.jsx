@@ -100,7 +100,7 @@ export function RegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-600 active:scale-[0.98] disabled:opacity-50 transition-all duration-150"
+            className="btn-shine w-full rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 active:scale-[0.98] disabled:opacity-50 transition-all duration-150"
           >
             {loading ? 'Creating account...' : 'Create Account'}
           </button>
@@ -108,7 +108,7 @@ export function RegisterPage() {
 
         <p className="mt-6 text-center text-sm text-slate-500">
           Already have an account?{' '}
-          <Link to="/login" className="font-semibold text-slate-900 underline underline-offset-4 hover:text-indigo-600">
+          <Link to="/login" className="font-semibold text-slate-900 underline underline-offset-4 hover:text-slate-700">
             Sign in
           </Link>
         </p>
