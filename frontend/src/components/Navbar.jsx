@@ -21,11 +21,13 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6">
-        <Link to={isAuthenticated ? '/events' : '/login'} className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-xs font-bold tracking-wider text-white">
+        <Link to={isAuthenticated ? '/events' : '/login'} className="group flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-xs font-bold tracking-wider text-white transition-all duration-200 group-hover:scale-105 group-hover:rotate-3 group-hover:bg-indigo-600">
             EP
           </span>
-          <span className="text-base font-semibold tracking-tight text-slate-900">EventPulse</span>
+          <span className="text-base font-semibold tracking-tight text-slate-900 transition-colors group-hover:text-indigo-700">
+            EventPulse
+          </span>
         </Link>
 
         {isAuthenticated ? (

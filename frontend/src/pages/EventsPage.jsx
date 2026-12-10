@@ -81,7 +81,7 @@ export function EventsPage() {
       {banner && (
         <div
           role="status"
-          className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+          className="animate-banner-enter flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
         >
           <span>{banner}</span>
           <button
@@ -116,8 +116,8 @@ export function EventsPage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {events.map((evt) => (
-            <EventCard key={evt.id} event={evt} onBook={setSelectedEvent} />
+          {events.map((evt, idx) => (
+            <EventCard key={evt.id} event={evt} index={idx} onBook={setSelectedEvent} />
           ))}
         </div>
       )}

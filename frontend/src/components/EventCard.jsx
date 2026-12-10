@@ -1,6 +1,6 @@
 import { CATEGORY_STYLES, formatCurrency, formatDateTime } from '../utils/format.js';
 
-export function EventCard({ event, onBook }) {
+export function EventCard({ event, onBook, index = 0 }) {
   const isSoldOut = event.availableSeats <= 0;
   const hasStarted = new Date(event.dateTime).getTime() <= Date.now();
   const isDisabled = isSoldOut || hasStarted;
@@ -12,7 +12,10 @@ export function EventCard({ event, onBook }) {
     event.totalSeats > 0 ? Math.round((event.availableSeats / event.totalSeats) * 100) : 0;
 
   return (
-    <article className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs transition-all duration-200 ease-out hover:-translate-y-1 hover:border-indigo-300/80 hover:shadow-[0_14px_30px_-10px_rgba(15,23,42,0.10)]">
+    <article
+      style={{ animationDelay: `${Math.min(index * 60, 360)}ms` }}
+      className="animate-card-enter group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs transition-all duration-250 ease-out hover:-translate-y-1.5 hover:border-indigo-300/80 hover:shadow-[0_18px_36px_-12px_rgba(79,70,229,0.16)]"
+    >
       <div>
         <div className="mb-4 flex items-center justify-between gap-2">
           <span
@@ -84,10 +87,13 @@ export function EventCard({ event, onBook }) {
           <div className="text-right">
             <span className="block text-xs font-medium text-slate-500">Availability</span>
             <span
-              className={`text-sm font-semibold ${
+              className={`inline-flex items-center gap-1.5 text-sm font-semibold ${
                 isSoldOut ? 'text-rose-600' : 'text-emerald-700'
               }`}
             >
+              {!isSoldOut && !hasStarted && (
+                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
+              )}
               {isSoldOut ? 'Sold Out' : `${event.availableSeats} / ${event.totalSeats} seats`}
             </span>
           </div>
@@ -95,7 +101,7 @@ export function EventCard({ event, onBook }) {
 
         <div className="mb-5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
           <div
-            className={`h-full rounded-full transition-all duration-300 ${
+            className={`h-full rounded-full transition-all duration-500 ease-out ${
               isSoldOut ? 'bg-rose-500' : 'bg-indigo-600'
             }`}
             style={{ width: `${seatRatio}%` }}
@@ -106,7 +112,7 @@ export function EventCard({ event, onBook }) {
           type="button"
           disabled={isDisabled}
           onClick={() => onBook(event)}
-          className="w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white shadow-xs transition-all duration-150 hover:bg-indigo-600 hover:shadow-md active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 disabled:shadow-none"
+          className="btn-shine w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white shadow-xs transition-all duration-150 hover:bg-indigo-600 hover:shadow-md active:scale-[0.97] disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 disabled:shadow-none"
         >
           {hasStarted ? 'Event Started' : isSoldOut ? 'Sold Out' : 'Book Tickets'}
         </button>

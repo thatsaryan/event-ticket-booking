@@ -51,13 +51,13 @@ export function MyBookingsPage() {
       </div>
 
       {banner && (
-        <div role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+        <div role="status" className="animate-banner-enter rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
           {banner}
         </div>
       )}
 
       {error && (
-        <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+        <div role="alert" className="animate-banner-enter rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
           {error}
         </div>
       )}
@@ -75,7 +75,7 @@ export function MyBookingsPage() {
         </div>
       ) : (
         <div className="space-y-4">
-          {bookings.map((b) => {
+          {bookings.map((b, idx) => {
             const eventStarted = b.event?.dateTime
               ? new Date(b.event.dateTime).getTime() <= Date.now()
               : true;
@@ -84,7 +84,8 @@ export function MyBookingsPage() {
             return (
               <article
                 key={b.id}
-                className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md sm:flex-row sm:items-center"
+                style={{ animationDelay: `${Math.min(idx * 60, 360)}ms` }}
+                className="animate-card-enter flex flex-col justify-between gap-4 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md sm:flex-row sm:items-center"
               >
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
