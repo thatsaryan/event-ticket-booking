@@ -47,7 +47,7 @@ test.describe('Event Ticket Booking End-to-End Flow', () => {
     await page.getByRole('button', { name: 'Create Event' }).click();
 
     await expect(page.getByText('Event created successfully.')).toBeVisible();
-    await expect(page.getByText('Tech Conference 2027')).toBeVisible();
+    await expect(page.getByRole('table').getByText('Tech Conference 2027')).toBeVisible();
 
     // Admin adds 20 seats
     await page.getByRole('button', { name: '+ Seats' }).first().click();
@@ -107,7 +107,7 @@ test.describe('Event Ticket Booking End-to-End Flow', () => {
     await expect(page.getByText('117 / 120 seats')).toBeVisible();
 
     // 7. View My Bookings and cancel
-    await page.getByRole('link', { name: 'My Bookings' }).click();
+    await page.getByRole('link', { name: 'My Bookings', exact: true }).click();
     await expect(page).toHaveURL(/\/bookings/);
     await expect(page.getByText('Tech Conference 2027')).toBeVisible();
     await expect(page.getByText('CONFIRMED', { exact: true })).toBeVisible();
